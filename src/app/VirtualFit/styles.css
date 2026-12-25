@@ -1,0 +1,560 @@
+/* ============================================================
+   VirtualFit: Spatial Try-On — exact recreation stylesheet
+   Spec §1–§9. Every selector is scoped under .vf-app so nothing
+   leaks into the host site; body-level styles live on .vf-app.
+   ============================================================ */
+
+/* ---------- §1 basics / reset ---------- */
+.vf-app,
+.vf-app *,
+.vf-app *::before,
+.vf-app *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.vf-app {
+  /* §1 CSS variables */
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --MH: min(78vh, 62vw);            /* model height (phone override below) */
+  --CW: min(14.8vw, 33vh);          /* card width; recomputed in px by JS   */
+  --room: url(/assets/experiences/virtualfit/vf-room.webp);
+  --model: url(/assets/experiences/virtualfit/vf-model.webp);
+  --garm: url(/assets/experiences/virtualfit/vf-garm.webp);
+
+  /* §1 body styles, scoped */
+  position: fixed;
+  inset: 0;
+  background: #e9e4dc;
+  color: #fff;
+  font-family: var(--sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* §1 button reset */
+.vf-app button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* §1 on fine pointers the custom cursor replaces the native one
+   (html/body cursor:none is applied via useEffect) */
+@media (pointer: fine) {
+  .vf-app button {
+    cursor: none;
+  }
+}
+
+/* ---------- §4.3 glass material ---------- */
+.vf-glass {
+  background: linear-gradient(155deg, rgba(250,248,245,.30), rgba(150,144,136,.20) 48%, rgba(205,200,192,.24));
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -1px 0 rgba(255,255,255,.12),
+    0 20px 50px -24px rgba(40,30,20,.45);
+}
+
+/* ---------- §4.1 room ---------- */
+.vf-room {
+  position: fixed;
+  inset: -3%;
+  background: var(--room) center / cover no-repeat;
+  filter: blur(2.5px) saturate(1.05);
+  transform: scale(1.08);
+  pointer-events: none;
+  will-change: transform;
+}
+.vf-room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(255,252,246,.10), rgba(40,30,20,.16));
+}
+
+/* ---------- §4.2 ghost FIT word ---------- */
+.vf-ghost {
+  position: fixed;
+  left: 50%;
+  top: calc(50% - var(--MH) * .42);
+  z-index: 2;
+  font-weight: 900;
+  font-size: calc(var(--MH) * .42);
+  line-height: .8;
+  letter-spacing: -.04em;
+  color: rgba(255,255,255,.3);
+  -webkit-text-stroke: 1px rgba(255,255,255,.35);
+  text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  will-change: transform;
+}
+.vf-ghost span {
+  display: inline-block;
+  will-change: transform;
+}
+/* letters start risen-below; JS drives the intro rise */
+.vf-ghost span:nth-child(1) { transform: translateY(60px); }
+.vf-ghost span:nth-child(2) { transform: translateY(90px); }
+.vf-ghost span:nth-child(3) { transform: translateY(120px); }
+
+/* ---------- §4.6 stage / arc / cards ---------- */
+.vf-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  touch-action: pan-y;
+}
+.vf-arc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+.vf-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--CW);
+  height: calc(var(--CW) * 1.42);
+  margin-left: calc(var(--CW) * -.5);
+  margin-top: calc(var(--CW) * -.71);
+  border-radius: 22px;
+  overflow: hidden;
+  opacity: 0;              /* first JS frame takes over */
+  will-change: transform, opacity;
+}
+.vf-g {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 5%;
+  height: 66%;
+  background-image: var(--garm);
+  background-size: 320% 212.5%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 14px 14px rgba(40,30,20,.22));
+}
+.vf-nm {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 17%;
+  text-align: center;
+  font-weight: 500;
+  font-size: calc(var(--CW) * .068);
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,.18);
+}
+.vf-pr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  text-align: center;
+  font-weight: 700;
+  font-size: calc(var(--CW) * .095);
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,.18);
+}
+.vf-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.5) 50%, transparent 60%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+/* ---------- §4.7 model ---------- */
+.vf-model {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  height: var(--MH);
+  aspect-ratio: 524 / 1360;
+  transform: translateX(-50%);
+  z-index: 50;
+  pointer-events: none;
+}
+.vf-fig {
+  position: absolute;
+  inset: 0;
+  background-image: var(--model);
+  background-size: 513% 111.76%;
+  background-position-y: 100%;
+  background-repeat: no-repeat;
+}
+#mNext {
+  clip-path: inset(0 0 100% 0);
+}
+.vf-grid {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.22) 5px 6px);
+  mix-blend-mode: screen;
+  clip-path: inset(0 0 100% 0);
+}
+.vf-scan {
+  position: absolute;
+  left: -14%;
+  width: 128%;
+  height: 2px;
+  top: 0;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff 18%, #fff 82%, transparent);
+  box-shadow: 0 0 18px 4px rgba(255,255,255,.75), 0 0 60px 10px rgba(190,225,255,.45);
+}
+.vf-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(var(--MH) * .12);
+  background: linear-gradient(to top, rgba(220,238,255,.32), transparent);
+}
+
+/* ---------- §4.4 tabs ---------- */
+.vf-tabs {
+  position: fixed;
+  left: 50%;
+  top: 4.2vh;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+}
+.vf-pill {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  height: 38px;
+  width: 78px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 4px 14px -6px rgba(0,0,0,.3);
+  transform: translateX(5px);
+  transition: transform .6s var(--ease), width .6s var(--ease);
+  pointer-events: none;
+}
+.vf-tab {
+  position: relative;
+  height: 38px;
+  padding: 0 22px;
+  font-weight: 500;
+  font-size: 14px;
+  color: rgba(30,30,32,.72);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color .3s var(--ease);
+}
+.vf-tab.act {
+  color: #111;
+}
+
+/* ---------- §4.5 rail ---------- */
+.vf-rail {
+  position: fixed;
+  left: max(18px, 1.8vw);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 999px;
+}
+.vf-rail button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(30,30,32,.8);
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.vf-rail button:hover {
+  background: rgba(255,255,255,.35);
+}
+.vf-rail button.act,
+.vf-rail button.act:hover {
+  background: rgba(255,255,255,.9);
+  color: #111;
+}
+
+/* ---------- §4.8 arrows ---------- */
+.vf-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.vf-al {
+  left: calc(max(18px, 1.8vw) + 76px);
+}
+.vf-ar {
+  right: max(18px, 1.8vw);
+}
+
+/* ---------- §4.9 buy card ---------- */
+.vf-buy {
+  position: fixed;
+  left: 50%;
+  bottom: 4.6vh;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(640px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 22px 12px 12px;
+  border-radius: 24px;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0,0,0,.18);
+}
+.vf-thumb {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.3);
+  overflow: hidden;
+}
+.vf-thumbg {
+  position: absolute;
+  inset: 6px;
+  background-image: var(--garm);
+  background-size: 320% 212.5%;
+  background-repeat: no-repeat;
+}
+.vf-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.vf-ln {
+  position: relative;
+  height: 1.15em;
+  overflow: hidden;
+}
+.vf-ln .vf-t {
+  display: block;
+  line-height: 1.15em;
+  white-space: nowrap;
+}
+.vf-ln .vf-t2 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  line-height: 1.15em;
+  white-space: nowrap;
+}
+.vf-ln-nm {
+  font-weight: 600;
+  font-size: 16px;
+}
+.vf-ln-pr {
+  font-weight: 500;
+  font-size: 14px;
+  opacity: .9;
+}
+.vf-lab,
+.vf-ln-cl {
+  font-weight: 500;
+  font-size: 12px;
+  opacity: .85;
+}
+.vf-size,
+.vf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: none;
+}
+.vf-chips {
+  display: flex;
+  gap: 6px;
+}
+.vf-chip {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.22);
+  font-weight: 500;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  transition: transform .15s var(--ease), background .3s var(--ease), color .3s var(--ease);
+}
+.vf-chip:active {
+  transform: scale(.9);
+}
+.vf-chip.act {
+  background: #fff;
+  color: #111;
+  text-shadow: none;
+}
+.vf-dots {
+  display: flex;
+  gap: 8px;
+}
+.vf-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transition: box-shadow .25s var(--ease);
+}
+.vf-dot.act {
+  box-shadow: 0 0 0 2px rgba(255,255,255,.95), 0 0 0 4px rgba(0,0,0,.12);
+}
+
+/* ---------- §4.10 cursor ---------- */
+.vf-cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.vf-cur.on {
+  opacity: 1;
+}
+.vf-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.95);
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px -8px rgba(0,0,0,.35);
+  transition: transform .5s var(--ease), background .5s var(--ease);
+}
+.vf-cur.try .vf-ring {
+  background: rgba(255,255,255,.92);
+}
+.vf-cur-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .4s var(--ease), opacity .4s var(--ease);
+}
+.vf-cur-l {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .12em;
+  opacity: 0;
+  transform: scale(.2);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+.vf-l-try { color: #111; }
+.vf-l-drag { color: #fff; }
+.vf-cur.try .vf-l-try {
+  opacity: 1;
+  transform: scale(1);
+}
+.vf-cur.drag .vf-l-drag {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (pointer: coarse) {
+  .vf-cur {
+    display: none;
+  }
+}
+
+/* ---------- §9 phones (≤767px) ---------- */
+@media (max-width: 767px) {
+  .vf-app {
+    --MH: min(62vh, 128vw);
+    --CW: min(30vw, 170px);
+  }
+  .vf-tabs {
+    overflow-x: auto;
+    max-width: calc(100vw - 20px);
+    scrollbar-width: none;
+  }
+  .vf-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .vf-pill {
+    height: 32px;
+  }
+  .vf-tab {
+    height: 32px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  .vf-rail {
+    left: 10px;
+    top: auto;
+    bottom: calc(4.6vh + 150px);
+    transform: none;
+  }
+  .vf-rail button {
+    width: 34px;
+    height: 34px;
+  }
+  .vf-arrow {
+    display: none;
+  }
+  .vf-buy {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .vf-info {
+    flex: 1 1 55%;
+  }
+}
+
+/* ---------- §9 reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vf-sheen {
+    display: none;
+  }
+  .vf-pill,
+  .vf-ring,
+  .vf-cur-dot,
+  .vf-cur-l,
+  .vf-chip,
+  .vf-dot {
+    transition: none;
+  }
+}

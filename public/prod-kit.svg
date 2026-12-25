@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14060a"/><stop offset=".5" stop-color="#711019"/><stop offset="1" stop-color="#ff6a5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="200" fill="#ed3537" opacity=".25"/>
+  <circle cx="1020" cy="740" r="240" fill="#f4c56e" opacity=".15"/>
+  <g transform="translate(360 190)" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round">
+    <path d="M120 40 v-20 a24 24 0 0 1 24-24 h192 a24 24 0 0 1 24 24 v20"/>
+    <rect x="60" y="40" width="360" height="250" rx="22" fill="#0f0f11"/>
+    <path d="M240 110 l-52 66 h44 l-24 60 84 -78 h-46 z" fill="#ed3537" stroke="none"/>
+    <path d="M140 360 h200 M170 400 h140" stroke="#ffffff" opacity=".5"/>
+  </g>
+  <text x="600" y="780" text-anchor="middle" font-family="Segoe UI, system-ui" font-size="44" font-weight="800" fill="#ffffff" opacity=".92">Payment Integration Kit</text>
+</svg>

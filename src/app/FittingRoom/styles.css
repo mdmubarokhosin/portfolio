@@ -1,0 +1,624 @@
+/* ==========================================================================
+   ORREL Fitting Room — route-scoped stylesheet.
+   Everything is scoped under .fr-app except the root scale, which by
+   definition must live on <html>. This file is only bundled with the
+   /FittingRoom route, so the root rule never reaches other pages.
+   ========================================================================== */
+
+/* Root scale: 1rem = 10px at 1600x900; smaller of vw/160 and vh/90, capped
+   at 14px. Squarer than 1.3:1 -> vw/112. Phones narrower than 8:10 -> vw/46. */
+html {
+  font-size: min(calc(100vw / 160), calc(100vh / 90), 14px);
+}
+@media (max-aspect-ratio: 1.3) {
+  html {
+    font-size: min(calc(100vw / 112), 14px);
+  }
+}
+@media (max-aspect-ratio: 0.8) {
+  html {
+    font-size: min(calc(100vw / 46), 14px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   App shell (body-level styles live here, not on body)
+   -------------------------------------------------------------------------- */
+.fr-app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #dad6d0;
+  color: #ffffff;
+  font-family: 'Outfit', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-shadow: 0 1px 5px rgba(46, 57, 71, 0.35);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+.fr-app button {
+  font-family: inherit;
+  text-shadow: inherit;
+}
+.fr-app.fr-grabbing,
+.fr-app.fr-grabbing .fr-slot {
+  cursor: grabbing;
+}
+.fr-app svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fr-app :focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Glass recipe: diagonal white gradient 42% -> 20% -> 32%, 1px white-85%
+   inner edge, soft inner top highlight, soft grey-blue drop shadow.
+   No backdrop blur anywhere.
+   -------------------------------------------------------------------------- */
+.fr-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.2) 52%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+    0 0.9rem 2.6rem rgba(46, 57, 71, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   Room + model (fallback plain image under the WebGL canvas)
+   -------------------------------------------------------------------------- */
+.fr-room {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.fr-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* cover x 1.03, centred on her */
+  transform: scale(1.03);
+  opacity: 1;
+  transition: opacity 0.7s ease;
+}
+.fr-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fr-app.fr-glReady .fr-fallback {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Brand / navbar / progress ticks
+   -------------------------------------------------------------------------- */
+.fr-brand {
+  position: absolute;
+  top: 2.6rem;
+  left: 3.2rem;
+  font-size: 2.6rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  z-index: 30;
+}
+.fr-nav {
+  position: absolute;
+  top: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 4.8rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 1.6rem 0 2.6rem;
+  border-radius: 99rem;
+  z-index: 30;
+}
+.fr-navLink {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.fr-navLink:hover {
+  opacity: 0.78;
+}
+.fr-navLink.fr-active {
+  text-decoration: underline;
+  text-underline-offset: 0.7em;
+  text-decoration-thickness: 1px;
+}
+.fr-navSep {
+  width: 1px;
+  height: 2.2rem;
+  background: rgba(255, 255, 255, 0.35);
+}
+.fr-iconBtn {
+  position: relative;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 3.4rem;
+  height: 3.4rem;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.25s ease;
+}
+.fr-iconBtn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+.fr-iconBtn svg {
+  width: 2rem;
+  height: 2rem;
+}
+.fr-count {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.6rem;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.5rem;
+  background: #ffffff;
+  color: #2e3947;
+  border-radius: 99rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.9rem;
+  text-align: center;
+  text-shadow: none;
+  animation: frPop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.fr-ticks {
+  position: absolute;
+  top: 7.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  z-index: 30;
+}
+.fr-tick {
+  width: 1.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+.fr-tick.fr-on {
+  width: 2.6rem;
+  background: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Rail bars: at 24.6rem from the top, stopping 21rem short of the centre
+   -------------------------------------------------------------------------- */
+.fr-bar {
+  position: absolute;
+  top: 24.6rem;
+  left: 0;
+  width: calc(50% - 21rem);
+  height: 0.5rem;
+  border-radius: 99rem;
+  z-index: 10;
+}
+.fr-barR {
+  left: auto;
+  right: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Garment cards hanging from the rail.
+   Slot pivot sits at 50% 1.4rem (the hook on the bar at 24.6rem).
+   The [data-i] rules are the static pre-hydration positions for rail = 0;
+   the rAF loop takes over and drives transforms inline from then on.
+   -------------------------------------------------------------------------- */
+.fr-slot {
+  position: absolute;
+  left: calc(50% - 6.7rem);
+  top: 23.2rem;
+  width: 13.4rem;
+  height: 33rem;
+  transform-origin: 50% 1.4rem;
+  z-index: 12;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+.fr-hanger {
+  display: block;
+  width: 7rem;
+  height: 5.2rem;
+  margin: 0 auto;
+  overflow: visible;
+}
+.fr-hanger path {
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 2.4;
+}
+.fr-card {
+  position: absolute;
+  top: 3.9rem;
+  left: 0;
+  width: 13.4rem;
+  height: 29rem;
+  border-radius: 2.2rem;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.fr-slot:hover .fr-card {
+  /* lift 0.6rem + grow 3% */
+  transform: translateY(-0.6rem) scale(1.03);
+}
+.fr-cardCv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fr-slot[data-i='0'] { transform: translateX(0rem) scale(0.62); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='1'] { transform: translateX(21rem) scale(1); }
+.fr-slot[data-i='2'] { transform: translateX(37.6rem) scale(0.945); }
+.fr-slot[data-i='3'] { transform: translateX(54.2rem) scale(0.89); }
+.fr-slot[data-i='4'] { transform: translateX(70.8rem) scale(0.835); opacity: 0.35; }
+.fr-slot[data-i='5'] { transform: translateX(87.4rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='6'] { transform: translateX(104rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='7'] { transform: translateX(120.6rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='8'] { transform: translateX(137.2rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='9'] { transform: translateX(153.8rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='10'] { transform: translateX(-137.2rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='11'] { transform: translateX(-120.6rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='12'] { transform: translateX(-104rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='13'] { transform: translateX(-87.4rem) scale(0.78); opacity: 0; visibility: hidden; }
+.fr-slot[data-i='14'] { transform: translateX(-70.8rem) scale(0.835); opacity: 0.35; }
+.fr-slot[data-i='15'] { transform: translateX(-54.2rem) scale(0.89); }
+.fr-slot[data-i='16'] { transform: translateX(-37.6rem) scale(0.945); }
+.fr-slot[data-i='17'] { transform: translateX(-21rem) scale(1); }
+
+/* --------------------------------------------------------------------------
+   Arrows: round 8.4rem glass buttons at the edges, vertically centred
+   -------------------------------------------------------------------------- */
+.fr-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8.4rem;
+  height: 8.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  cursor: pointer;
+  appearance: none;
+  padding: 0;
+  z-index: 20;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.fr-arrow:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.32) 52%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+}
+.fr-arrow:active {
+  transform: translateY(-50%) scale(0.96);
+}
+.fr-arrowL {
+  left: 2rem;
+}
+.fr-arrowR {
+  right: 2rem;
+}
+.fr-arrow svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   Product bar: glass pill 1.6rem from the bottom, 8.4rem tall
+   -------------------------------------------------------------------------- */
+.fr-shop {
+  position: absolute;
+  bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  height: 8.4rem;
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding: 0 1.8rem 0 3rem;
+  border-radius: 99rem;
+  max-width: calc(100vw - 4rem);
+  z-index: 25;
+}
+.fr-infoWin {
+  overflow: hidden;
+  min-width: 0;
+}
+.fr-info {
+  animation: frRise 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.fr-name {
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.fr-price {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 0.3rem;
+  white-space: nowrap;
+}
+.fr-div {
+  width: 1px;
+  height: 4.4rem;
+  background: rgba(255, 255, 255, 0.28);
+  flex: none;
+}
+.fr-swatches {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.fr-swatch {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.fr-swatch:hover {
+  transform: scale(1.15);
+}
+.fr-swatch.fr-sel {
+  transform: scale(1.18);
+  box-shadow:
+    0 0 0 2px rgba(46, 57, 71, 0.25),
+    0 0 0 3.5px #ffffff;
+}
+.fr-sizes {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.fr-sizeLabel {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.78);
+  margin-right: 0.4rem;
+  white-space: nowrap;
+}
+.fr-size {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: none;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 0;
+  cursor: pointer;
+  text-shadow: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.fr-size:hover {
+  border-color: #ffffff;
+}
+.fr-size.fr-sizeSel {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #2e3947;
+}
+.fr-cart {
+  width: 4.9rem;
+  height: 4.9rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  appearance: none;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.15s ease;
+}
+.fr-cart:active {
+  transform: scale(0.94);
+}
+.fr-cart.fr-flash {
+  background: #ffffff;
+  color: #2e3947;
+}
+.fr-cart svg {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+/* Flying cart dot (product bar -> bag icon) */
+.fr-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 1.2rem 0.3rem rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes frPop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes frRise {
+  from {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Squarer windows (narrower than 1.3:1)
+   -------------------------------------------------------------------------- */
+@media (max-aspect-ratio: 1.3) {
+  .fr-navLink:not(.fr-active) {
+    display: none;
+  }
+  .fr-navSep {
+    display: none;
+  }
+  .fr-arrow {
+    width: 6.2rem;
+    height: 6.2rem;
+  }
+  .fr-arrow svg {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phones (narrower than 8:10)
+   -------------------------------------------------------------------------- */
+@media (max-aspect-ratio: 0.8) {
+  .fr-fallback {
+    /* picture scaled so she fills the height (74% of picture height) */
+    transform: scale(1.351);
+  }
+  .fr-bar,
+  .fr-arrow {
+    display: none;
+  }
+  .fr-brand {
+    top: 2rem;
+    left: 2.2rem;
+    font-size: 2.2rem;
+  }
+  .fr-nav {
+    gap: 1.2rem;
+    padding: 0 1.4rem 0 2rem;
+    height: 4.4rem;
+  }
+  .fr-ticks {
+    top: 7.2rem;
+    gap: 0.55rem;
+  }
+  .fr-tick {
+    width: 1rem;
+  }
+  .fr-tick.fr-on {
+    width: 2rem;
+  }
+  .fr-slot {
+    left: calc(50% - 5rem);
+    width: 10rem;
+    top: 21.4rem;
+  }
+  .fr-hanger {
+    width: 5.4rem;
+    height: 4rem;
+  }
+  .fr-card {
+    width: 10rem;
+    height: 21.8rem;
+    border-radius: 1.8rem;
+  }
+  .fr-shop {
+    height: auto;
+    flex-wrap: wrap;
+    width: calc(100vw - 2.4rem);
+    box-sizing: border-box;
+    border-radius: 2.6rem;
+    padding: 1.6rem 2rem;
+    gap: 1.4rem 1.6rem;
+    bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+  }
+  .fr-div {
+    display: none;
+  }
+  .fr-infoWin {
+    order: 1;
+    flex: 1 1 auto;
+  }
+  .fr-cart {
+    order: 2;
+  }
+  .fr-swatches {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .fr-sizes {
+    order: 4;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: no sweep, no swing, no drift (JS gates those);
+   CSS transitions/animations collapse to near-instant.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .fr-app *,
+  .fr-app *::before,
+  .fr-app *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

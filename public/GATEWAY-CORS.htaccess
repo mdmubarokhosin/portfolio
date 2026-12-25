@@ -1,0 +1,41 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  ONLINE PAYMENT GATEWAY — CORS CONFIGURATION
+#
+#  WHERE THIS FILE GOES
+#  On the SERVER THAT HOSTS THE GATEWAY (https://pay.mdmubarok.com),
+#  NOT on the website host. Upload it as:
+#      /home/<user>/domains/pay.mdmubarok.com/public_html/.htaccess
+#  If a .htaccess already exists there, paste this block into it.
+#
+#  WHY THIS IS NEEDED
+#  A browser cannot POST to https://pay.mdmubarok.com/api/* from a page served
+#  by https://mdmubarok.com unless the gateway answers with CORS headers.
+#  Without them every direct browser call fails with "TypeError: Failed to
+#  fetch". This is the ALTERNATIVE to uploading ppbridge.php to the website
+#  host (option 1 in payment-gateway-setup.md) — you only need one of the two.
+#
+#  NOTE: ppbridge.php (server-to-server, same-origin) does NOT need this file.
+# ═══════════════════════════════════════════════════════════════════════════
+
+<IfModule mod_headers.c>
+  Header always set Access-Control-Allow-Origin "*"
+  Header always set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+  Header always set Access-Control-Allow-Headers "Content-Type, Accept, Authorization, mh-profess0rpay-api-key, mhs-profess0rpay-api-key, X-Requested-With"
+  Header always set Access-Control-Expose-Headers "Content-Type"
+  Header always set Access-Control-Max-Age "600"
+</IfModule>
+
+# Answer the browser preflight (OPTIONS) with 204 No Content and stop there.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_METHOD} OPTIONS
+  RewriteRule ^(.*)$ - [R=204,L]
+</IfModule>
+
+# ── ALTERNATIVE (PHP-side): if editing .htaccess is not possible, put this at
+#    the very top of the gateway's front controller (index.php):
+#
+#    header('Access-Control-Allow-Origin: *');
+#    header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+#    header('Access-Control-Allow-Headers: Content-Type, Accept, Authorization, mh-profess0rpay-api-key, mhs-profess0rpay-api-key');
+#    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }

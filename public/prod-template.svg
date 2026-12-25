@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c0a0d"/><stop offset=".55" stop-color="#5c1216"/><stop offset="1" stop-color="#ed3537"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity=".05"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="960" cy="180" r="220" fill="#ff6a5e" opacity=".22"/>
+  <circle cx="180" cy="760" r="260" fill="#f4c56e" opacity=".14"/>
+  <g transform="translate(450 200)">
+    <rect width="300" height="480" rx="46" fill="#0f0f11" stroke="#ffffff55" stroke-width="4"/>
+    <rect x="20" y="24" width="260" height="432" rx="34" fill="url(#g2)"/>
+    <circle cx="150" cy="52" r="9" fill="#3a3a42"/>
+    <rect x="52" y="110" width="196" height="20" rx="10" fill="#ffffff" opacity=".85"/>
+    <rect x="52" y="146" width="150" height="14" rx="7" fill="#ffffff" opacity=".4"/>
+    <rect x="52" y="196" width="90" height="60" rx="14" fill="#ed3537" opacity=".85"/>
+    <rect x="158" y="196" width="90" height="60" rx="14" fill="#ffffff" opacity=".16"/>
+    <rect x="52" y="272" width="196" height="14" rx="7" fill="#ffffff" opacity=".3"/>
+    <rect x="52" y="300" width="170" height="14" rx="7" fill="#ffffff" opacity=".22"/>
+    <rect x="52" y="356" width="196" height="46" rx="23" fill="#ed3537"/>
+    <rect x="102" y="373" width="96" height="12" rx="6" fill="#ffffff" opacity=".9"/>
+  </g>
+  <text x="600" y="780" text-anchor="middle" font-family="Segoe UI, system-ui" font-size="44" font-weight="800" fill="#ffffff" opacity=".92">Portfolio Template</text>
+</svg>

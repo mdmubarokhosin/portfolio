@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c0c0e"/><stop offset=".6" stop-color="#2c1216"/><stop offset="1" stop-color="#a51620"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="960" cy="160" r="200" fill="#ed3537" opacity=".2"/>
+  <g transform="translate(300 180)">
+    <rect width="600" height="420" rx="26" fill="#131316" stroke="#ffffff2e" stroke-width="3"/>
+    <rect x="0" y="0" width="170" height="420" rx="26" fill="#0e0e10"/>
+    <rect x="26" y="30" width="118" height="16" rx="8" fill="#ed3537"/>
+    <rect x="26" y="76" width="118" height="12" rx="6" fill="#ffffff" opacity=".28"/>
+    <rect x="26" y="110" width="118" height="12" rx="6" fill="#ffffff" opacity=".2"/>
+    <rect x="26" y="144" width="118" height="12" rx="6" fill="#ffffff" opacity=".2"/>
+    <rect x="206" y="30" width="360" height="120" rx="16" fill="#1c1c20"/>
+    <rect x="206" y="170" width="360" height="120" rx="16" fill="#1c1c20"/>
+    <rect x="206" y="310" width="360" height="70" rx="16" fill="#1c1c20"/>
+    <path d="M226 128 C270 96 300 60 350 70 S440 96 470 60 530 40 546 54" stroke="#ed3537" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="226" y="196" width="150" height="18" rx="9" fill="#ffffff" opacity=".55"/>
+    <rect x="226" y="232" width="90" height="30" rx="10" fill="#ed3537"/>
+    <rect x="226" y="336" width="70" height="18" rx="9" fill="#f4c56e" opacity=".8"/>
+    <rect x="306" y="336" width="110" height="18" rx="9" fill="#ffffff" opacity=".3"/>
+  </g>
+  <text x="600" y="780" text-anchor="middle" font-family="Segoe UI, system-ui" font-size="44" font-weight="800" fill="#ffffff" opacity=".92">Admin Panel Starter</text>
+</svg>

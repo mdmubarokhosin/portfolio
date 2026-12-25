@@ -1,0 +1,1382 @@
+/* ==========================================================================
+   Maison Edit — Build Your Look
+   All styles are scoped under .me-app (this page owns the full viewport).
+   Every value follows the experience spec; nothing here is shared with
+   other routes.
+   ========================================================================== */
+
+.me-app {
+  --page: #efede9;
+  --panel: #f7f6f3;
+  --tile: #ebe9e5;
+  --ink: #151515;
+  --ink-2: #5e5c58;
+  --mute: #9b9892;
+  --line: #e4e1dc;
+  --fig-h: 85.5vh;
+  --tt-h: calc(var(--fig-h) * 1360 / 2048 * 1.12 / 3.3);
+
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(11px, 0.86vw, 13px);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.me-app *,
+.me-app *::before,
+.me-app *::after {
+  box-sizing: border-box;
+}
+
+.me-app button {
+  font: inherit;
+  color: inherit;
+  /* longhand only — a `background:` shorthand here would override the
+     .mespt sprite thumbnails (background-image/size/position) on buttons */
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.me-app h2,
+.me-app h3,
+.me-app p {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.me-app svg {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Shell — three columns on a warm page
+   -------------------------------------------------------------------------- */
+
+.me-grid {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 357fr) minmax(0, 500fr) minmax(0, 292fr);
+  padding: 0 7.3vw;
+}
+
+.me-panel {
+  background: var(--panel);
+  border-radius: 14px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.02), 0 10px 30px -18px rgba(40, 30, 20, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   Left column — logo + shop panel
+   -------------------------------------------------------------------------- */
+
+.me-col-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 2.6vh 0 3.4vh;
+}
+
+.me-brandrow {
+  height: 6vh;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.6vh;
+}
+
+.me-logo {
+  font-family: "Bodoni Moda", Didot, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(20px, 2.15vw, 32px);
+  letter-spacing: 0.035em;
+  line-height: 1;
+}
+
+.me-burger {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+/* Shop panel */
+
+.me-shop {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.me-search {
+  flex: none;
+  margin: 2vh 1.1vw 0;
+  height: clamp(34px, 4.6vh, 44px);
+  background: #fff;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  color: var(--mute);
+  box-shadow: 0 1px 2px rgba(40, 30, 20, 0.05), 0 8px 18px -12px rgba(40, 30, 20, 0.14);
+}
+
+.me-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.me-search input::placeholder {
+  color: var(--mute);
+}
+
+.me-tabs {
+  flex: none;
+  position: relative;
+  display: flex;
+  gap: clamp(12px, 1.75vw, 26px);
+  margin: 1.8vh 1.1vw 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.me-tab {
+  padding: 0 0 1.3vh;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.me-tab:hover {
+  color: var(--ink);
+}
+
+.me-tab.on {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.me-tabline {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0;
+  background: var(--ink);
+  transition: left 0.4s cubic-bezier(0.6, 0, 0.2, 1), width 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.me-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 1.1vw 1vh;
+  scrollbar-width: none;
+}
+
+.me-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.me-sechead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 2.2vh 0 1.2vh;
+}
+
+.me-scroll .me-sechead:first-child {
+  margin-top: 2vh;
+}
+
+.me-sechead h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.me-seeall {
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+
+.me-seeall:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.me-count {
+  font-size: 10.5px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.me-stores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.me-storetile {
+  height: clamp(40px, 7.6vh, 58px);
+  border-radius: 8px;
+  background: var(--tile);
+  border: 1.5px solid transparent;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.me-storetile:hover {
+  transform: translateY(-2px);
+}
+
+.me-storetile.on {
+  background: #fff;
+  border-color: var(--ink);
+}
+
+.wm-norra {
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  font-size: 10px;
+}
+
+.wm-lune {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.wm-meridian {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+}
+
+.wm-ode {
+  font-weight: 600;
+  font-size: 8.5px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* Product grid */
+
+.me-gridcards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vh 1.1vw;
+  padding-bottom: 1.5vh;
+}
+
+.me-card {
+  position: relative;
+  animation: me-up 380ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+@keyframes me-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Product-sheet sprite thumbnails — pure CSS crops.
+   background-size / background-position come from the sheet math:
+   size: 333.46% Y%   position: TX/(1744-523) · 100 %  (TY+(537-ch)/2)/(2336-ch) · 100 % */
+.mespt {
+  background-repeat: no-repeat;
+  background-image: url(/assets/experiences/maison/m-sheet.webp);
+}
+
+.mespt-400 {
+  background-size: 333.46% 584%;
+}
+
+.mespt-450 {
+  background-size: 333.46% 519%;
+}
+
+.mespt-537 {
+  background-size: 333.46% 435.01%;
+}
+
+.me-thumbbtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 523 / 400;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.me-card:hover .me-thumbbtn {
+  border-color: #d3cfc8;
+}
+
+.me-card.worn .me-thumbbtn {
+  border-color: var(--ink);
+}
+
+.me-weartag {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  padding: 4px 7px;
+  border-radius: 5px;
+  transform: translateY(150%);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+.me-card.worn .me-weartag {
+  transform: none;
+  opacity: 1;
+}
+
+.me-try {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(40, 30, 20, 0.16);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.me-card:hover .me-try {
+  opacity: 1;
+}
+
+.me-heart {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  transition: color 0.2s ease;
+}
+
+.me-heart:hover {
+  color: var(--ink);
+}
+
+.me-heart.on {
+  color: var(--ink);
+}
+
+.me-heart.on svg {
+  fill: currentColor;
+  animation: me-heartpop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes me-heartpop {
+  0% {
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.me-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 2px 0;
+}
+
+.me-mstore {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+}
+
+.me-mname {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.me-mprice {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Bottom tab bar */
+
+.me-tabbar {
+  flex: none;
+  display: flex;
+  border-top: 1px solid var(--line);
+  padding: 1.1vh 0.6vw 1.3vh;
+}
+
+.me-tabbar button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--mute);
+  font-size: 8.5px;
+  transition: color 0.2s ease;
+}
+
+.me-tabbar button:hover {
+  color: var(--ink-2);
+}
+
+.me-tabbar button.on {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Centre column — the stage
+   -------------------------------------------------------------------------- */
+
+.me-stage {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  user-select: none;
+}
+
+/* AR room (behind the model) */
+
+.me-roomwrap {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 2.6vh;
+  bottom: 3.4vh;
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.me-roomimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.045);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.me-roomwrap.on .me-roomimg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.me-br {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.15s;
+}
+
+.me-br.tl {
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.me-br.tr {
+  top: 12px;
+  right: 12px;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.me-br.bl {
+  bottom: 12px;
+  left: 12px;
+  border-right: 0;
+  border-top: 0;
+}
+
+.me-br.br {
+  bottom: 12px;
+  right: 12px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.me-roomwrap.on .me-br {
+  opacity: 1;
+}
+
+.me-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2%;
+  height: 2px;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  animation: me-scan 1.15s cubic-bezier(0.45, 0, 0.55, 1) 0.35s forwards;
+  pointer-events: none;
+}
+
+@keyframes me-scan {
+  0% {
+    top: 2%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    top: 98%;
+    opacity: 0;
+  }
+}
+
+.me-arlabel {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transition: opacity 0.4s ease 0.3s;
+  white-space: nowrap;
+}
+
+.me-roomwrap.on .me-arlabel {
+  opacity: 1;
+}
+
+.me-ardot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e5484d;
+  animation: me-pulse 1.2s ease infinite;
+}
+
+@keyframes me-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.78);
+  }
+}
+
+/* Figure — two stacked canvases on a turntable */
+
+.me-figure {
+  position: absolute;
+  left: 45%;
+  top: 3.6vh;
+  height: var(--fig-h);
+  aspect-ratio: 1360 / 2048;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.me-body {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.me-body.grabbing {
+  cursor: grabbing;
+}
+
+.me-spin {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: rotateY(var(--ry, 0deg));
+}
+
+.me-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.me-glint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.95), 0 0 12px rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.me-tt {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112%;
+  height: var(--tt-h);
+  top: calc(98.6% - var(--tt-h) * 0.4);
+}
+
+.me-tt-side {
+  position: absolute;
+  inset: 16% 0 0 0;
+  border-radius: 50%;
+  background: linear-gradient(#e2dfda, #d3cfc8);
+}
+
+.me-tt-top {
+  position: absolute;
+  inset: 0 0 16% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 38%, #fdfcfb, #f3f1ee 60%, #e7e4df);
+}
+
+.me-ring {
+  position: absolute;
+  inset: 4.5% 6% 19% 6%;
+  width: auto;
+  height: auto;
+}
+
+.me-tt-label {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(9px, 1.15vh, 12px);
+  letter-spacing: 0.1em;
+  color: rgba(21, 21, 21, 0.36);
+  white-space: nowrap;
+}
+
+.me-tt-label .arr {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.me-tt:hover .arr.l {
+  transform: translateX(-3px);
+}
+
+.me-tt:hover .arr.r {
+  transform: translateX(3px);
+}
+
+.me-shadow {
+  position: absolute;
+  left: 50%;
+  top: 96.6%;
+  width: 46%;
+  height: 4.4%;
+  transform: translateX(calc(-50% + var(--shx, 0px)));
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.26), transparent 70%);
+  filter: blur(2px);
+  border-radius: 50%;
+}
+
+/* Round icon rail */
+
+.me-rail {
+  position: absolute;
+  left: 8.4%;
+  top: 8.6vh;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vh, 10px);
+}
+
+.me-railbtn {
+  position: relative;
+  width: clamp(30px, 5.2vh, 40px);
+  height: clamp(30px, 5.2vh, 40px);
+  border-radius: 50%;
+  background: #fbfaf8;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(40, 30, 20, 0.08), 0 8px 18px -10px rgba(40, 30, 20, 0.2);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.me-railbtn:hover {
+  transform: scale(1.08);
+}
+
+.me-railbtn:active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.me-railbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.me-railbtn:disabled:hover {
+  transform: none;
+}
+
+.me-tip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: var(--ink);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 6;
+}
+
+.me-railbtn:hover .me-tip,
+.me-railbtn:focus-visible .me-tip {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+/* Worn strip */
+
+.me-strip {
+  position: absolute;
+  left: 75.4%;
+  top: 10.8vh;
+  z-index: 5;
+  background: #fbfaf8;
+  border-radius: 10px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 1px 2px rgba(40, 30, 20, 0.08), 0 10px 22px -12px rgba(40, 30, 20, 0.22);
+}
+
+.me-stripbtn {
+  width: clamp(36px, 4vw, 56px);
+  border-radius: 8px;
+}
+
+.me-stripthumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 523 / 537;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.2s ease;
+  animation: me-popin 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.me-stripbtn:hover .me-stripthumb,
+.me-stripbtn.hl .me-stripthumb {
+  border-color: var(--ink);
+}
+
+@keyframes me-popin {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 3D / AR pill */
+
+.me-toggle {
+  position: absolute;
+  left: 72%;
+  top: 4vh;
+  z-index: 5;
+  background: #fbfaf8;
+  border-radius: 999px;
+  padding: 3px;
+  display: flex;
+  box-shadow: 0 1px 2px rgba(40, 30, 20, 0.08), 0 8px 18px -10px rgba(40, 30, 20, 0.2);
+}
+
+.me-tind {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  background: var(--ink);
+  border-radius: 999px;
+  transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.me-toggle.ar .me-tind {
+  left: 50%;
+}
+
+.me-tbtn {
+  position: relative;
+  z-index: 1;
+  min-width: 52px;
+  padding: 5px 12px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  color: var(--ink-2);
+  transition: color 0.25s ease;
+}
+
+.me-tbtn.on {
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Right column — look panel + recommendations
+   -------------------------------------------------------------------------- */
+
+.me-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+  min-height: 0;
+  padding: 8.6vh 0 3.4vh;
+}
+
+.me-look {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2.2vh 1.1vw;
+  scrollbar-width: none;
+}
+
+.me-look::-webkit-scrollbar {
+  display: none;
+}
+
+.me-lookhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1vh;
+}
+
+.me-lookhead h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.me-total {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.me-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.me-row {
+  border-radius: 8px;
+  transition: background-color 0.25s ease;
+}
+
+.me-row.hl {
+  background: #fff;
+}
+
+.me-rowbtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 1vh 6px;
+  text-align: left;
+  border-radius: 8px;
+}
+
+.me-rowthumb {
+  flex: none;
+  display: block;
+  /* definite height (9vh) — `min(9vh,100%)` resolves against an auto-height
+     flex column and made aspect-ratio explode the row size */
+  height: 9vh;
+  aspect-ratio: 523 / 450;
+  border-radius: 8px;
+  animation: me-swap 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes me-swap {
+  from {
+    transform: scale(0.6) rotate(-8deg);
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.me-rowmeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.me-rowmeta .me-mname {
+  font-size: 11.5px;
+}
+
+.me-chev {
+  color: var(--mute);
+  transition: transform 0.25s ease;
+}
+
+.me-rowbtn:hover .me-chev {
+  transform: translateX(2px);
+}
+
+/* Style & fit */
+
+.me-fithead {
+  margin: 2vh 0 0.8vh;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.me-fit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0.9vh 0;
+}
+
+.me-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+
+.me-check svg {
+  width: 11px;
+  height: 11px;
+}
+
+.me-check.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  animation: me-fill 0.35s ease both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes me-fill {
+  from {
+    background: transparent;
+    border-color: var(--line);
+  }
+  to {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+}
+
+.me-tickpath {
+  stroke: #fff;
+  stroke-dasharray: 17;
+  stroke-dashoffset: 17;
+  fill: none;
+}
+
+.me-check.on .me-tickpath {
+  animation: me-tick 0.4s ease both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes me-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.me-fitlabel {
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.me-fitinfo {
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+}
+
+.me-fitscore {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.me-fitbubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  max-width: 230px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 1.4;
+  padding: 7px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.me-fit:hover .me-fitbubble {
+  opacity: 1;
+  transform: none;
+}
+
+/* Shop the Look */
+
+.me-shoplook {
+  position: relative;
+  margin-top: 1.8vh;
+  width: 100%;
+  height: clamp(36px, 5.2vh, 44px);
+  flex: none;
+  background: #2b2b2b;
+  color: #fff;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.me-shoplook:hover {
+  background: #1d1d1d;
+}
+
+.me-sweepwrap {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.me-sweepwrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+}
+
+.me-shoplook.sweep .me-sweepwrap::after {
+  animation: me-lightsweep 0.7s ease;
+}
+
+@keyframes me-lightsweep {
+  0% {
+    left: -70%;
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 1;
+  }
+}
+
+.me-shoplook > svg {
+  position: relative;
+}
+
+.me-shoplook > span:not(.me-sweepwrap):not(.me-badge) {
+  position: relative;
+}
+
+.me-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  animation: me-popin 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Recommended for you */
+
+.me-recpanel {
+  flex: none;
+  padding: 1.8vh 1.1vw 2vh;
+}
+
+.me-rechead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 1.2vh;
+  color: var(--ink);
+}
+
+.me-rechead h3 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.me-recs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vh;
+}
+
+.me-rec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 8px;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.me-rec:hover {
+  background: #fff;
+}
+
+.me-recthumb {
+  flex: none;
+  display: block;
+  height: min(7vh, 58px);
+  aspect-ratio: 523 / 450;
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Toast + flying thumbnail ghosts
+   -------------------------------------------------------------------------- */
+
+.me-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 300;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  animation: me-toastin 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@keyframes me-toastin {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-12px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.me-flyghost {
+  position: fixed;
+  z-index: 290;
+  border-radius: 8px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  box-shadow: 0 6px 18px -8px rgba(40, 30, 20, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .me-grid {
+    padding: 0 3vw;
+  }
+}
+
+@media (max-width: 860px) {
+  .me-app {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    --fig-h: 78svh;
+  }
+
+  .me-grid {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 0;
+  }
+
+  .me-stage {
+    order: 0;
+    height: min(92svh, 820px);
+  }
+
+  .me-col-right {
+    order: 1;
+    padding: 16px 16px 0;
+  }
+
+  .me-col-left {
+    order: 2;
+    padding: 16px 16px 24px;
+  }
+
+  .me-look {
+    flex: none;
+    overflow-y: visible;
+  }
+
+  .me-shop {
+    flex: none;
+    height: 88svh;
+  }
+
+  .me-figure {
+    left: 50%;
+    top: 2vh;
+  }
+
+  .me-rail {
+    left: 10px;
+    top: 14px;
+  }
+
+  .me-strip {
+    left: auto;
+    right: 10px;
+    top: 14px;
+  }
+
+  .me-toggle {
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+  }
+
+  .me-roomwrap {
+    left: 2%;
+    right: 2%;
+  }
+}
